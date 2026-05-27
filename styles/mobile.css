@@ -1,0 +1,550 @@
+/* =============================================
+   MOBILE RESPONSIVE CSS - Dr.Ragesh Dental
+   Covers: Mobile (<768px), Tablet (768-1024px)
+   ============================================= */
+
+/* ---- TABLET: 768px – 1024px ---- */
+@media (max-width: 1024px) {
+
+  .hero .container {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem;
+  }
+
+  .about-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem;
+  }
+
+  .appointment-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 2rem;
+  }
+
+  .contact-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 2rem;
+  }
+
+  .hero-image {
+    order: -1;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .about-images {
+    order: -1;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2.5rem;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* ---- MOBILE: max 768px ---- */
+@media (max-width: 768px) {
+
+  html, body {
+    overflow-x: hidden !important;
+  }
+
+  .desktop-cta {
+    display: none !important;
+  }
+
+  /* Hide floating corner buttons on mobile — bottom bar handles CTA */
+  .floating-buttons {
+    display: none !important;
+  }
+
+  .header {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #ffffff !important;
+    z-index: 1005 !important;
+  }
+
+  /* === NAVIGATION === */
+  .nav-menu {
+    position: fixed !important;
+    top: 0 !important;
+    right: -100% !important;
+    width: 80% !important;
+    max-width: 320px !important;
+    height: 100vh !important;
+    background: #ffffff !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    padding: 80px 2rem 2rem !important;
+    gap: 0 !important;
+    transition: right 0.35s ease !important;
+    box-shadow: -5px 0 30px rgba(0,0,0,0.12) !important;
+    z-index: 1001 !important;
+    overflow-y: auto !important;
+    list-style: none !important;
+  }
+
+  .nav-menu.active {
+    right: 0 !important;
+  }
+
+  .nav-menu li {
+    width: 100%;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .nav-link {
+    display: block !important;
+    padding: 1rem 0 !important;
+    font-size: 1.05rem !important;
+    color: #1e293b !important;
+    width: 100%;
+  }
+
+  .nav-cta {
+    display: block !important;
+    margin-top: 1.5rem !important;
+    width: 100%;
+  }
+
+  .nav-cta .btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .mobile-toggle {
+    display: flex !important;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0.5rem;
+    cursor: pointer;
+    z-index: 1002;
+    outline: none !important;
+    background: transparent !important;
+    border: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  .overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(0, 0, 0, 0) !important;
+    backdrop-filter: blur(0px) !important;
+    -webkit-backdrop-filter: blur(0px) !important;
+    z-index: 1000 !important;
+    pointer-events: none !important;
+    transition: background-color 0.3s ease, backdrop-filter 0.3s ease, -webkit-backdrop-filter 0.3s ease !important;
+  }
+
+  .overlay.active {
+    background: rgba(0, 0, 0, 0.25) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    pointer-events: all !important;
+  }
+
+  /* === TOP BAR === */
+  .top-bar .container {
+    flex-direction: column !important;
+    gap: 0.25rem !important;
+    align-items: flex-start !important;
+    padding: 0.5rem 1rem !important;
+  }
+
+  .top-bar-left,
+  .top-bar-right {
+    gap: 1rem !important;
+    flex-wrap: wrap !important;
+    font-size: 0.78rem !important;
+  }
+
+  /* === HERO === */
+  .hero {
+    min-height: auto !important;
+    padding: 2rem 0 4rem !important;
+  }
+
+  .hero .container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+
+  .hero-content {
+    text-align: center !important;
+    max-width: 100% !important;
+    order: 2;
+  }
+
+  .hero-image {
+    order: 1 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .hero-image-main {
+    aspect-ratio: 4 / 3 !important;
+    border-radius: 1rem !important;
+  }
+
+  .hero-image-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 6vw, 2.25rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem !important;
+  }
+
+  .hero-badge {
+    justify-content: center !important;
+  }
+
+  .hero-ctas {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    justify-content: center !important;
+  }
+
+  .hero-ctas .btn {
+    width: 100% !important;
+    max-width: 280px !important;
+    justify-content: center !important;
+  }
+
+  .hero-features {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 1rem !important;
+  }
+
+  .hero-float-card {
+    display: none !important;
+  }
+
+  /* === ABOUT === */
+  .about {
+    padding: 4rem 0 !important;
+  }
+
+  .about-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+
+  .about-images {
+    order: 1;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .about-content {
+    order: 2;
+  }
+
+  .about-img-main {
+    aspect-ratio: 4 / 3 !important;
+  }
+
+  .about-img-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-img-float {
+    display: none !important;
+  }
+
+  .about-content h2 {
+    font-size: 1.75rem !important;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  .about-feature {
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 0.75rem !important;
+  }
+
+  .about-feature i {
+    margin: 0 !important;
+  }
+
+  /* === SERVICES === */
+  .services {
+    padding: 4rem 0 !important;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1rem !important;
+  }
+
+  .service-card {
+    padding: 1.25rem !important;
+  }
+
+  /* === OFFERS === */
+  .offers-section {
+    padding: 4rem 0 !important;
+  }
+
+  .offers-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+  }
+
+  /* === FEATURES === */
+  .features {
+    padding: 4rem 0 !important;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1rem !important;
+  }
+
+  .feature-card {
+    padding: 1.25rem !important;
+  }
+
+  /* === WHY US === */
+  .why-us {
+    padding: 4rem 0 !important;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* === TESTIMONIALS === */
+  .testimonials {
+    padding: 4rem 0 !important;
+  }
+
+  .testimonial-card {
+    padding: 1.5rem !important;
+  }
+
+  /* === GALLERY === */
+  .gallery {
+    padding: 4rem 0 !important;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  /* === APPOINTMENT === */
+  .appointment {
+    padding: 4rem 0 !important;
+  }
+
+  .appointment-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+
+  .appointment-form {
+    padding: 1.5rem !important;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+
+  /* === FAQ === */
+  .faq {
+    padding: 4rem 0 !important;
+  }
+
+  .faq-question {
+    font-size: 0.95rem !important;
+    padding: 1rem 1.25rem !important;
+  }
+
+  /* === CONTACT === */
+  .contact {
+    padding: 4rem 0 !important;
+  }
+
+  .contact-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+
+  .contact-map {
+    min-height: 280px !important;
+    border-radius: 1rem !important;
+  }
+
+  .contact-cards {
+    gap: 1rem !important;
+  }
+
+  /* === FOOTER === */
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .footer-brand {
+    grid-column: auto !important;
+  }
+
+  .footer-bottom {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 0.5rem !important;
+  }
+
+  /* === SECTION HEADER === */
+  .section-header {
+    margin-bottom: 2.5rem !important;
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 5vw, 2.25rem) !important;
+  }
+
+  .section-subtitle {
+    font-size: 1rem !important;
+  }
+
+  /* === FLOATING BUTTONS === */
+  .floating-btn.call {
+    display: flex !important;
+  }
+
+  .mobile-call {
+    display: flex !important;
+  }
+
+  body {
+    padding-bottom: 72px !important;
+  }
+}
+
+/* ---- SMALL MOBILE: max 480px ---- */
+@media (max-width: 480px) {
+
+  .container {
+    padding: 0 1rem !important;
+  }
+
+  .top-bar {
+    display: none !important;
+  }
+
+  .hero-title {
+    font-size: clamp(1.6rem, 6vw, 1.9rem) !important;
+  }
+
+  .hero-ctas .btn {
+    font-size: 0.9rem !important;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .appointment-form {
+    padding: 1.25rem !important;
+  }
+
+  .footer-links,
+  .footer-contact {
+    font-size: 0.875rem !important;
+  }
+
+  .promo-ticker {
+    font-size: 0.78rem !important;
+  }
+
+  .btn-lg {
+    padding: 0.875rem 1.5rem !important;
+    font-size: 0.95rem !important;
+  }
+
+  .mobile-call {
+    gap: 0.75rem !important;
+    padding: 0.75rem !important;
+  }
+
+  .floating-buttons {
+    bottom: 80px !important;
+    right: 1rem !important;
+  }
+}
+
+/* ---- VERY SMALL: max 360px ---- */
+@media (max-width: 360px) {
+
+  .container {
+    padding: 0 0.875rem !important;
+  }
+
+  .hero-title {
+    font-size: 1.5rem !important;
+  }
+
+  .logo-text {
+    font-size: 0.875rem !important;
+  }
+
+  .logo-text span {
+    font-size: 0.65rem !important;
+  }
+
+  .btn {
+    padding: 0.75rem 1.25rem !important;
+    font-size: 0.875rem !important;
+  }
+}
