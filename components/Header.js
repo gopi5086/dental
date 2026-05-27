@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-export default function Header() {
+export default function Header({ onBookClick }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -60,11 +60,11 @@ export default function Header() {
               <li><Link href="#testimonials" className="nav-link" onClick={() => setIsMobileMenuOpen(false)}>Testimonials</Link></li>
               <li><Link href="#gallery" className="nav-link" onClick={() => setIsMobileMenuOpen(false)}>Gallery</Link></li>
               <li><Link href="#contact" className="nav-link" onClick={() => setIsMobileMenuOpen(false)}>Contact</Link></li>
-              <li className="nav-cta"><Link href="#appointment" className="btn btn-primary" onClick={() => setIsMobileMenuOpen(false)}>Book Appointment</Link></li>
+              <li className="nav-cta"><button onClick={() => { onBookClick(); setIsMobileMenuOpen(false); }} className="btn btn-primary" style={{ border: 'none', cursor: 'pointer', width: '100%' }}>Book Appointment</button></li>
             </ul>
           </nav>
 
-          <Link href="#appointment" className="btn btn-primary desktop-cta" id="desktopCta">Book Now</Link>
+          <button onClick={onBookClick} className="btn btn-primary desktop-cta" id="desktopCta" style={{ border: 'none', cursor: 'pointer' }}>Book Now</button>
 
           <button 
             className={`mobile-toggle ${isMobileMenuOpen ? 'active' : ''}`} 

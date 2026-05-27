@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export default function Hero() {
+export default function Hero({ onBookClick }) {
   return (
     <section className="hero" id="home">
       <div className="hero-bg"></div>
@@ -22,9 +22,9 @@ export default function Hero() {
           </p>
 
           <div className="hero-ctas">
-            <Link href="#appointment" className="btn btn-primary btn-lg">
+            <button onClick={onBookClick} className="btn btn-primary btn-lg" style={{ border: 'none', cursor: 'pointer' }}>
               <i className="fas fa-calendar-check"></i> Book Appointment
-            </Link>
+            </button>
             <a href="tel:+918838859617" className="btn btn-secondary btn-lg">
               <i className="fas fa-phone-alt"></i> Call Now
             </a>

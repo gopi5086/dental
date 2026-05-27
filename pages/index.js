@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import { useState } from 'react';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
 import About from '../components/About';
@@ -10,8 +11,11 @@ import Gallery from '../components/Gallery';
 import Appointment from '../components/Appointment';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
+import HomePopupAd from '../components/HomePopupAd';
 
 export default function Home() {
+  const [showQuickBook, setShowQuickBook] = useState(false);
+
   return (
     <>
       <Head>
@@ -30,16 +34,17 @@ export default function Home() {
         <meta name="twitter:description" content="Advanced multispeciality dental care in Chennai. Book your appointment today." />
       </Head>
 
-      <Header />
+      <Header onBookClick={() => setShowQuickBook(true)} />
+      <HomePopupAd onBookClick={() => setShowQuickBook(true)} />
       <main>
-        <Hero />
+        <Hero onBookClick={() => setShowQuickBook(true)} />
         <About />
         <Services />
         <Features />
         <WhyUs />
         <Testimonials />
         <Gallery />
-        <Appointment />
+        <Appointment showQuickBook={showQuickBook} setShowQuickBook={setShowQuickBook} />
         <Contact />
       </main>
       <Footer />
